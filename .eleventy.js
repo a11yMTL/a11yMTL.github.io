@@ -74,6 +74,15 @@ module.exports = function(eleventyConfig) {
       .toFormat("d MMMM yyyy");
   });
 
+  eleventyConfig.addFilter("eventTime", value => {
+    if (typeof value === "number") {
+      const hours = Math.floor(value / 60).toString().padStart(2, "0");
+      const minutes = (value % 60).toString().padStart(2, "0");
+      return `${hours}:${minutes}`;
+    }
+    return value || "";
+  });
+
   // Create an array of all tags
   eleventyConfig.addCollection("tagList", function(collection) {
     let tagSet = new Set();

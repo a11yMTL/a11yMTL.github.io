@@ -18,7 +18,7 @@ eleventyExcludeFromCollections: true
   {% if event.data.status == 'postponed' %}<p class="status status-postponed">Événement reporté</p>{% endif %}
   <div class="event-description">{{ event | eventDescription('fr') | safe }}</div>
   <dl class="event-details">
-    {% if event.data.start %}<div><dt>Heure</dt><dd>{{ event.data.start }}{% if event.data.end %} à {{ event.data.end }}{% endif %}</dd></div>{% endif %}
+    {% if event.data.start %}<div><dt>Heure</dt><dd>{{ event.data.start | eventTime }}{% if event.data.end %} à {{ event.data.end | eventTime }}{% endif %}</dd></div>{% endif %}
     {% if event.data.location %}<div><dt>Lieu</dt><dd>{{ event.data.location }}{% if event.data.address %}<br>{{ event.data.address }}{% endif %}</dd></div>{% endif %}
   </dl>
   <div class="button-row">
