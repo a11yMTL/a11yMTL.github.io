@@ -61,10 +61,11 @@ h3 { font-size: 1.35rem; margin: .4rem 0 .75rem; }
 .lede { max-width: 38rem; color: var(--muted); font-size: clamp(1.15rem, 2vw, 1.4rem); }
 .eyebrow { color: var(--blue); font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 .75rem; }
 .button-row { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
-.button { display: inline-block; border: 2px solid var(--blue); border-radius: .25rem; padding: .75rem 1.1rem; font-weight: 800; text-decoration: none; }
+.button { display: inline-block; border: 2px solid var(--blue); border-radius: .25rem; padding: .75rem 1.1rem; font-weight: 800; text-decoration: none; transition: background-color .15s ease, color .15s ease, box-shadow .15s ease, border-color .15s ease; }
 .button-primary { background: var(--blue); color: white; }
-.button-primary:hover { background: var(--blue-dark); color: white; }
+.button-primary:hover { background: var(--yellow); border-color: var(--ink); box-shadow: .18rem .18rem 0 var(--ink); color: var(--ink); }
 .button-secondary { color: var(--blue-dark); background: transparent; }
+.button-secondary:hover { background: var(--yellow); border-color: var(--ink); box-shadow: .18rem .18rem 0 var(--ink); color: var(--ink); }
 .hero-card { background: var(--ink); color: white; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: .5rem; box-shadow: .75rem .75rem 0 var(--yellow); }
 .hero-card .eyebrow { color: var(--yellow); }
 .hero-card h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
@@ -95,6 +96,8 @@ h3 { font-size: 1.35rem; margin: .4rem 0 .75rem; }
 .footer-brand { color: var(--ink); font-size: 1.3rem; font-weight: 900; margin: 0; }
 .footer-inner p { margin: .25rem 0 0; color: var(--muted); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-content: start; }
+.footer-links a { border-radius: .2rem; display: inline-block; font-weight: 700; padding: .15em .35em; transition: background-color .15s ease, color .15s ease, box-shadow .15s ease; }
+.footer-links a:hover { background: var(--yellow); box-shadow: .12rem .12rem 0 var(--ink); color: var(--ink); text-decoration-color: var(--ink); }
 .footer-copyright { color: var(--muted); font-size: .9rem; margin-top: 2rem; }
 .prose { max-width: 48rem; }
 .prose h2 { margin-top: 2.5rem; }
@@ -120,5 +123,5 @@ h3 { font-size: 1.35rem; margin: .4rem 0 .75rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .site-main a:not(.button) { transition: none; }
+  .site-main a:not(.button), .button, .footer-links a { transition: none; }
 }
