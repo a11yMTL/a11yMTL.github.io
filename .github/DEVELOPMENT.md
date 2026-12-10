@@ -2,7 +2,7 @@
 
 ## Technology
 
-Using [Eleventy](https://www.11ty.io), to build a simple static site which uses [nodeJS](https://nodejs.org/en/) to generate and deploying with [Github Actions](https://github.com/features/actions) to [Github Pages](https://pages.github.com) hosts the site.
+Using [Eleventy](https://www.11ty.io), to build a bilingual static site which uses [Node.js](https://nodejs.org/en/) to generate the site. The local production deployment is served by Nginx on plansmash.com.
 
 Eleventy relies on [Markdown](https://daringfireball.net/projects/markdown/syntax), [Sass](https://sass-lang.com/), [Nunjucks](https://mozilla.github.io/nunjucks/), and [JSON](https://www.json.org/) to function.
 

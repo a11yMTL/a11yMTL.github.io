@@ -2,10 +2,8 @@ backend:
   name: github
   repo: accessibility/a11yMTL
   branch: main
-  # Configure a GitHub OAuth app with this site's callback URL before using /admin/.
-  # Keep the client ID public, but keep the client secret in the OAuth service.
-  base_url: https://a11ymtl.plansmash.com
-  auth_endpoint: /api/auth
+  # GitHub authentication must be provided by Netlify Auth, Decap Turbo,
+  # or a separately hosted OAuth service before editors use /admin/.
 
 media_folder: "_src/_img/uploads"
 public_folder: "/img/uploads"
