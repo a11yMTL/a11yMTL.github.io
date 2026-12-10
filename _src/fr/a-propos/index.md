@@ -1,6 +1,7 @@
 ---
 layout: layouts/site.njk
 locale: fr
+alternateUrl: /en/about/
 title: À propos d'a11yMTL
 description: Une communauté bénévole qui fait progresser l'accessibilité numérique à Montréal.
 permalink: /fr/a-propos/

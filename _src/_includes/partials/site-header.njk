@@ -14,7 +14,7 @@
       {% if event %}
         {% if locale == 'en' %}<a href="{{ ('/fr/evenements/' ~ event.fileSlug ~ '/') | url }}" lang="fr">Français</a>{% else %}<a href="{{ ('/en/events/' ~ event.fileSlug ~ '/') | url }}" lang="en">English</a>{% endif %}
       {% else %}
-        {% if locale == 'en' %}<a href="{{ '/fr/' | url }}" lang="fr">Français</a>{% else %}<a href="{{ '/en/' | url }}" lang="en">English</a>{% endif %}
+        {% if locale == 'en' %}<a href="{{ alternateUrl | url }}" lang="fr">Français</a>{% else %}<a href="{{ alternateUrl | url }}" lang="en">English</a>{% endif %}
       {% endif %}
     </div>
   </div>

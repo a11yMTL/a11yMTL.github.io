@@ -1,6 +1,7 @@
 ---
 layout: layouts/site.njk
 locale: en
+alternateUrl: /fr/a-propos/
 title: About a11yMTL
 description: A volunteer community advancing digital accessibility in Montreal.
 permalink: /en/about/
