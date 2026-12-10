@@ -22,5 +22,6 @@ L'équipe d'organisation est composée de bénévoles passionnés par l'accessib
 - [Carolina Crespo](https://www.linkedin.com/in/carolina-crespo-cpwa-a1a36467/)
 - [Émilie Viau](https://www.linkedin.com/in/emilie-viau-12a410167)
 - [Arthur Rigaud](https://www.linkedin.com/in/arthurrigaud/)
+- Mariana Machado
 
 Pour toute question ou suggestion, [écrivez-nous](mailto:a11ymtl@gmail.com).
