@@ -10,7 +10,7 @@
         <li><a href="{{ ('/en/about/' if locale == 'en' else '/fr/a-propos/') | url }}">{{ 'About' if locale == 'en' else 'À propos' }}</a></li>
       </ul>
     </nav>
-    <div class="language-switcher" aria-label="{{ 'Language' if locale == 'en' else 'Langue' }}">
+    <div class="language-switcher" role="group" aria-label="{{ 'Language' if locale == 'en' else 'Langue' }}">
       {% if event %}
         {% if locale == 'en' %}<a href="{{ ('/fr/evenements/' ~ event.fileSlug ~ '/') | url }}" lang="fr">Français</a>{% else %}<a href="{{ ('/en/events/' ~ event.fileSlug ~ '/') | url }}" lang="en">English</a>{% endif %}
       {% else %}
