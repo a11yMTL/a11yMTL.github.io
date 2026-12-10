@@ -1,0 +1,15 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-brand">a11yMTL</p>
+      <p>{{ "La communauté montréalaise de l'accessibilité numérique." if locale != 'en' else "Montreal's digital accessibility community." }}</p>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:a11ymtl@gmail.com">{{ 'Email us' if locale == 'en' else 'Nous écrire' }}</a>
+      <a href="https://www.meetup.com/a11yMTL/">Meetup</a>
+      <a href="https://www.linkedin.com/groups/9162796/">LinkedIn</a>
+      <a href="{{ ('/en/' if locale == 'en' else '/fr/') | url }}">{{ 'Back to top' if locale == 'en' else 'Retour en haut' }}</a>
+    </div>
+  </div>
+  <p class="footer-copyright">© {{ metadata.copyrightYear }} a11yMTL</p>
+</footer>

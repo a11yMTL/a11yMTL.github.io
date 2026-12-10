@@ -10,6 +10,7 @@ module.exports = function(eleventyConfig) {
   // Copy the `img` and `css` folders to the output
   eleventyConfig.addPassthroughCopy({ "./_src/_img" : "img" });///
   eleventyConfig.addPassthroughCopy({ "./_src/CNAME" : "CNAME" });
+  eleventyConfig.addPassthroughCopy({ "./_src/admin/config.yml" : "admin/config.yml" });
 
   // Add plugins
   eleventyConfig.addPlugin(pluginRss);
@@ -47,10 +48,31 @@ module.exports = function(eleventyConfig) {
   });
 
   function filterTagList(tags) {
-    return (tags || []).filter(tag => ["all", "nav", "event", "events"].indexOf(tag) === -1);
+    return (tags || []).filter(tag => ["all", "nav", "event", "events", "upcomingEvents", "pastEvents"].indexOf(tag) === -1);
   }
 
   eleventyConfig.addFilter("filterTagList", filterTagList)
+
+  eleventyConfig.addFilter("eventTitle", (event, locale) => {
+    const localized = locale === "en" ? event.data.titleEn : event.data.titleFr;
+    return localized || event.data.title || "";
+  });
+
+  eleventyConfig.addFilter("eventSummary", (event, locale) => {
+    const localized = locale === "en" ? event.data.summaryEn : event.data.summaryFr;
+    return localized || event.data.summary || event.data.description || "";
+  });
+
+  eleventyConfig.addFilter("eventDescription", (event, locale) => {
+    const localized = locale === "en" ? event.data.descriptionEn : event.data.descriptionFr;
+    return localized || event.data.description || "";
+  });
+
+  eleventyConfig.addFilter("localeDate", (dateObj, locale) => {
+    return DateTime.fromJSDate(dateObj, { zone: "utc" })
+      .setLocale(locale === "en" ? "en" : "fr")
+      .toFormat("d MMMM yyyy");
+  });
 
   // Create an array of all tags
   eleventyConfig.addCollection("tagList", function(collection) {
@@ -60,6 +82,18 @@ module.exports = function(eleventyConfig) {
     });
 
     return filterTagList([...tagSet]);
+  });
+
+  eleventyConfig.addCollection("upcomingEvents", function(collection) {
+    return collection.getFilteredByTag("events")
+      .filter(item => item.date >= new Date())
+      .sort((a, b) => a.date - b.date);
+  });
+
+  eleventyConfig.addCollection("pastEvents", function(collection) {
+    return collection.getFilteredByTag("events")
+      .filter(item => item.date < new Date())
+      .sort((a, b) => b.date - a.date);
   });
 
   // Customize Markdown library and settings:

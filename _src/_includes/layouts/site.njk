@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="{{ 'en' if locale == 'en' else 'fr' }}">
+  {% include "partials/head.njk" %}
+  <body>
+    <a class="skip-link" href="#main-content">{{ "Aller au contenu" if locale != "en" else "Skip to content" }}</a>
+    <div class="site-shell">
+      {% include "partials/site-header.njk" %}
+      <main id="main-content" class="site-main">
+        {{ content | safe }}
+      </main>
+      {% include "partials/site-footer.njk" %}
+    </div>
+  </body>
+</html>

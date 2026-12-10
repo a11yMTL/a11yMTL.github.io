@@ -1,0 +1,25 @@
+---
+layout: layouts/site.njk
+locale: en
+title: Events
+description: Explore talks and meetups organised by a11yMTL.
+permalink: /en/events/
+---
+<section class="section section-first" aria-labelledby="events-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Calendar</p>
+      <h1 id="events-heading">a11yMTL events</h1>
+    </div>
+  </div>
+  {% if collections.upcomingEvents.length %}
+    <h2>Upcoming</h2>
+    {% set events = collections.upcomingEvents %}{% set locale = "en" %}
+    {% include "partials/event-list.njk" %}
+  {% else %}
+    <div class="empty-state"><h2>The next conference will be announced soon.</h2><p>Check back here for details.</p></div>
+  {% endif %}
+  <h2 class="archive-heading">Past events</h2>
+  {% set events = collections.pastEvents %}{% set locale = "en" %}
+  {% include "partials/event-list.njk" %}
+</section>

@@ -1,0 +1,55 @@
+backend:
+  name: github
+  repo: accessibility/a11yMTL
+  branch: main
+  # Configure a GitHub OAuth app with this site's callback URL before using /admin/.
+  # Keep the client ID public, but keep the client secret in the OAuth service.
+  base_url: https://a11ymtl.plansmash.com
+  auth_endpoint: /api/auth
+
+media_folder: "_src/_img/uploads"
+public_folder: "/img/uploads"
+publish_mode: editorial_workflow
+
+collections:
+  - name: "events"
+    label: "Events / Événements"
+    folder: "_src/events"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "French title", name: "titleFr", widget: "string" }
+      - { label: "English title", name: "titleEn", widget: "string" }
+      - { label: "French summary", name: "summaryFr", widget: "text" }
+      - { label: "English summary", name: "summaryEn", widget: "text" }
+      - { label: "French description", name: "descriptionFr", widget: "markdown" }
+      - { label: "English description", name: "descriptionEn", widget: "markdown" }
+      - { label: "Start time", name: "start", widget: "string", required: false }
+      - { label: "End time", name: "end", widget: "string", required: false }
+      - { label: "Format", name: "format", widget: "select", options: ["In person", "Online", "Hybrid"], required: false }
+      - { label: "Location", name: "location", widget: "string", required: false }
+      - { label: "Address", name: "address", widget: "string", required: false }
+      - { label: "Registration URL", name: "registrationUrl", widget: "string", required: false }
+      - { label: "Recording URL", name: "recordingUrl", widget: "string", required: false }
+      - { label: "Status", name: "status", widget: "select", default: "published", options: ["draft", "published", "cancelled", "postponed"], required: false }
+      - { label: "Tags", name: "tags", widget: "list", required: false }
+      - { label: "Layout", name: "layout", widget: "hidden", default: "layouts/base.njk" }
+
+  - name: "pages"
+    label: "Pages / Pages"
+    files:
+      - label: "French About page"
+        name: "aboutFr"
+        file: "_src/fr/a-propos/index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - label: "English About page"
+        name: "aboutEn"
+        file: "_src/en/about/index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Body", name: "body", widget: "markdown" }

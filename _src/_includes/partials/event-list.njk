@@ -1,0 +1,14 @@
+<div class="event-list">
+  {% for event in events %}
+    <article class="event-card">
+      <div class="event-card-content">
+        <p class="event-date"><time datetime="{{ event.date | htmlDateString }}">{{ event.date | localeDate(locale) }}</time></p>
+        {% set localizedEventUrl = ('/en/events/' if locale == 'en' else '/fr/evenements/') ~ event.fileSlug ~ '/' %}
+        <h3><a href="{{ localizedEventUrl | url }}">{{ event | eventTitle(locale) }}</a></h3>
+        <div class="event-summary">{{ event | eventSummary(locale) | safe }}</div>
+        {% if event.data.location %}<p class="event-location">{{ event.data.location }}</p>{% endif %}
+      </div>
+      <a class="text-link event-link" href="{{ localizedEventUrl | url }}">{{ "Lire l'événement" if locale == "fr" else "Read event" }}</a>
+    </article>
+  {% endfor %}
+</div>

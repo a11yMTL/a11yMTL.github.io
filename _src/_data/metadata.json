@@ -1,13 +1,14 @@
 {
   "title": "a11yMTL",
-  "url": "https://a11ymtl.org/",
+  "url": "https://a11ymtl.plansmash.com/",
   "language": "fr",
   "description": "La communauté de l'accessibilité à Montréal",
+  "copyrightYear": "2026",
   "feed": {
     "subtitle": "La communauté de l'accessibilité à Montréal",
     "filename": "feed.xml",
     "path": "/feed/feed.xml",
-    "id": "https://a11ymtl.org/"
+    "id": "https://a11ymtl.plansmash.com/"
   },
   "jsonfeed": {
     "path": "/feed/feed.json",

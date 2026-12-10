@@ -1,0 +1,49 @@
+---
+layout: layouts/site.njk
+locale: fr
+title: La communauté montréalaise de l'accessibilité numérique
+description: Des rencontres, des conférences et des ressources pour faire progresser l'accessibilité numérique et l'inclusion.
+permalink: /fr/
+---
+<section class="hero" aria-labelledby="upcoming-heading">
+  <div>
+    <p class="eyebrow">a11yMTL · Montréal</p>
+    <h1>{{ title }}</h1>
+    <p class="lede">{{ description }}</p>
+    <div class="button-row">
+      <a class="button button-primary" href="{{ '/fr/evenements/' | url }}">Voir les événements</a>
+      <a class="button button-secondary" href="{{ '/fr/a-propos/' | url }}">Découvrir la communauté</a>
+    </div>
+  </div>
+  <aside class="hero-card" aria-labelledby="conference-heading">
+    <p class="eyebrow">À venir</p>
+    <h2 id="conference-heading">Une conférence se prépare pour 2027</h2>
+    <p>Les détails seront annoncés bientôt. Revenez ici pour connaître la date, le programme et les modalités d'inscription.</p>
+    <a class="text-link" href="mailto:a11ymtl@gmail.com">Nous contacter au sujet de la conférence</a>
+  </aside>
+</section>
+
+<section class="section" aria-labelledby="upcoming-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Calendrier</p>
+      <h2 id="upcoming-heading">Prochains événements</h2>
+    </div>
+    <a class="text-link" href="{{ '/fr/evenements/' | url }}">Tous les événements</a>
+  </div>
+  {% if collections.upcomingEvents.length %}
+    {% set events = collections.upcomingEvents %}{% set locale = "fr" %}
+    {% include "partials/event-list.njk" %}
+  {% else %}
+    <div class="empty-state">
+      <h3>La programmation 2027 arrive bientôt</h3>
+      <p>Inscrivez-vous à nos réseaux sociaux pour ne pas manquer l'annonce de la conférence.</p>
+    </div>
+  {% endif %}
+</section>
+
+<section class="section section-muted" aria-labelledby="community-heading">
+  <p class="eyebrow">Pourquoi a11yMTL?</p>
+  <h2 id="community-heading">Apprendre ensemble, rendre le numérique plus inclusif.</h2>
+  <p>Depuis 2010, a11yMTL rassemble les personnes qui conçoivent, développent, testent et utilisent des services numériques accessibles.</p>
+</section>
