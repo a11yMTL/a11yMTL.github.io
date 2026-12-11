@@ -8,7 +8,6 @@
         <div class="event-summary">{{ event | eventSummary(locale) | safe }}</div>
         {% if event.data.location %}<p class="event-location">{{ event.data.location }}</p>{% endif %}
       </div>
-      <a class="text-link event-link" href="{{ localizedEventUrl | url }}">{{ "Lire l'événement" if locale == "fr" else "Read event" }}</a>
     </article>
   {% endfor %}
 </div>
