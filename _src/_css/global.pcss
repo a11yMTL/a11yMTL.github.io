@@ -93,6 +93,9 @@ h3 { font-size: 1.35rem; margin: .4rem 0 .75rem; }
 .empty-state { border: 2px dashed var(--line); padding: 1.5rem; background: var(--surface); }
 .archive-heading { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 3rem; }
 .site-footer { margin-top: auto; background: #e5e7eb; padding-block: 2rem 1rem; }
+.footer-top { display: flex; justify-content: flex-end; margin: 0 auto 1.5rem; width: min(100% - 2rem, 72rem); }
+.footer-top a { border-radius: .2rem; display: inline-block; font-weight: 700; padding: .15em .35em; transition: background-color .15s ease, color .15s ease, box-shadow .15s ease; }
+.footer-top a:hover { background: var(--yellow); box-shadow: .12rem .12rem 0 var(--ink); color: var(--ink); text-decoration-color: var(--ink); }
 .footer-inner { display: flex; justify-content: space-between; gap: 2rem; }
 .footer-brand { color: var(--ink); font-size: 1.3rem; font-weight: 900; margin: 0; }
 .footer-inner p { margin: .25rem 0 0; color: var(--muted); }
@@ -123,5 +126,5 @@ h3 { font-size: 1.35rem; margin: .4rem 0 .75rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .site-main a:not(.button), .button, .footer-links a { transition: none; }
+  .site-main a:not(.button), .button, .footer-top a, .footer-links a { transition: none; }
 }
