@@ -15,6 +15,6 @@ Depuis 2010, a11yMTL s'est dédié à faire connaître les besoins et les béné
 - [Carolina Crespo (elle)](https://www.linkedin.com/in/carolina-crespo-cpwa-a1a36467/)
 - [Émilie Viau (elle)](https://www.linkedin.com/in/emilie-viau-12a410167)
 - [Arthur Rigaud (il)](https://www.linkedin.com/in/arthurrigaud/)
-- Mariana Machado
+- [Mariana Machado](https://www.linkedin.com/in/marianaavmachado/)
 
 Pour toutes questions, suggestions ou commentaires, veuillez nous trouver sur un des réseaux sociaux et l'un d'entre nous vous répondra dès que possible.

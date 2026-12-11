@@ -22,6 +22,6 @@ Our organising team is made up of accessibility-minded volunteers:
 - [Carolina Crespo](https://www.linkedin.com/in/carolina-crespo-cpwa-a1a36467/)
 - [Émilie Viau](https://www.linkedin.com/in/emilie-viau-12a410167)
 - [Arthur Rigaud](https://www.linkedin.com/in/arthurrigaud/)
-- Mariana Machado
+- [Mariana Machado](https://www.linkedin.com/in/marianaavmachado/)
 
 For questions or suggestions, [send us an email](mailto:a11ymtl@gmail.com).
