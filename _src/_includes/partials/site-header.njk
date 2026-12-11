@@ -1,0 +1,24 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{{ ('/en/' if locale == 'en' else '/fr/') | url }}" aria-label="a11yMTL {{ 'home' if locale == 'en' else 'accueil' }}">
+      <img src="{{ '/img/a11yMTL-inverted.png' | url }}" alt="a11yMTL">
+    </a>
+    {% set homeUrl = ('/en/' if locale == 'en' else '/fr/') %}
+    {% set eventsUrl = ('/en/events/' if locale == 'en' else '/fr/evenements/') %}
+    {% set aboutUrl = ('/en/about/' if locale == 'en' else '/fr/a-propos/') %}
+    <nav aria-label="{{ 'Main navigation' if locale == 'en' else 'Navigation principale' }}">
+      <ul class="main-nav">
+        <li><a href="{{ homeUrl | url }}"{% if page.url == homeUrl %} aria-current="page"{% endif %}>{{ 'Home' if locale == 'en' else 'Accueil' }}</a></li>
+        <li><a href="{{ eventsUrl | url }}"{% if page.url == eventsUrl or event %} aria-current="page"{% endif %}>{{ 'Events' if locale == 'en' else 'Événements' }}</a></li>
+        <li><a href="{{ aboutUrl | url }}"{% if page.url == aboutUrl %} aria-current="page"{% endif %}>{{ 'About' if locale == 'en' else 'À propos' }}</a></li>
+      </ul>
+    </nav>
+    <div class="language-switcher" role="group" aria-label="{{ 'Language' if locale == 'en' else 'Langue' }}">
+      {% if event %}
+        {% if locale == 'en' %}<a href="{{ ('/fr/evenements/' ~ event.fileSlug ~ '/') | url }}" lang="fr">Français</a>{% else %}<a href="{{ ('/en/events/' ~ event.fileSlug ~ '/') | url }}" lang="en">English</a>{% endif %}
+      {% else %}
+        {% if locale == 'en' %}<a href="{{ alternateUrl | url }}" lang="fr">Français</a>{% else %}<a href="{{ alternateUrl | url }}" lang="en">English</a>{% endif %}
+      {% endif %}
+    </div>
+  </div>
+</header>

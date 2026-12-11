@@ -1,0 +1,29 @@
+---
+pagination:
+  data: collections.events
+  size: 1
+  alias: event
+permalink: "/fr/evenements/{{ event.fileSlug }}/"
+layout: layouts/site.njk
+locale: fr
+title: Événement a11yMTL
+description: Détails d'un événement a11yMTL.
+eleventyExcludeFromCollections: true
+---
+<article class="prose">
+  <p class="eyebrow">Événement a11yMTL</p>
+  <h1>{{ event | eventTitle('fr') }}</h1>
+  <p class="event-date"><time datetime="{{ event.date | htmlDateString }}">{{ event.date | localeDate('fr') }}</time></p>
+  {% if event.data.status == 'cancelled' %}<p class="status status-cancelled">Événement annulé</p>{% endif %}
+  {% if event.data.status == 'postponed' %}<p class="status status-postponed">Événement reporté</p>{% endif %}
+  <div class="event-description">{{ event | eventDescription('fr') | safe }}</div>
+  <dl class="event-details">
+    {% if event.data.start %}<div><dt>Heure</dt><dd>{{ event.data.start | eventTime }}{% if event.data.end %} à {{ event.data.end | eventTime }}{% endif %}</dd></div>{% endif %}
+    {% if event.data.location %}<div><dt>Lieu</dt><dd>{{ event.data.location }}{% if event.data.address %}<br>{{ event.data.address }}{% endif %}</dd></div>{% endif %}
+  </dl>
+  <div class="button-row">
+    {% if event.data.registrationUrl %}<a class="button button-primary" href="{{ event.data.registrationUrl }}">S'inscrire</a>{% endif %}
+    {% if event.data.meetupURL %}<a class="button button-secondary" href="{{ event.data.meetupURL }}">Voir sur Meetup</a>{% endif %}
+    {% if event.data.recordingUrl %}<a class="button button-secondary" href="{{ event.data.recordingUrl }}">Voir l'enregistrement</a>{% endif %}
+  </div>
+</article>

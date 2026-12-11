@@ -1,0 +1,51 @@
+---
+layout: layouts/site.njk
+locale: en
+alternateUrl: /fr/
+title: Montreal's digital accessibility community
+description: Talks, meetups, and resources to advance digital accessibility and inclusion.
+permalink: /en/
+---
+<section class="hero" aria-labelledby="hero-heading">
+  <div>
+    <p class="eyebrow">a11yMTL · Montreal</p>
+    <h1 id="hero-heading">{{ title }}</h1>
+    <p class="lede">{{ description }}</p>
+    <div class="button-row">
+      <a class="button button-primary" href="{{ '/en/events/' | url }}">Explore events</a>
+      <a class="button button-secondary" href="{{ '/en/about/' | url }}">Meet the community</a>
+    </div>
+  </div>
+  <aside class="hero-card" aria-labelledby="conference-heading">
+    <p class="eyebrow">Coming up</p>
+    <h2 id="conference-heading">A conference is being planned for 2027</h2>
+    <p>Details will be announced soon. Check back for the date, programme, and registration information.</p>
+    <p class="hero-callout">We are looking for presenters, volunteers, and sponsors.</p>
+    <a class="button button-primary" href="mailto:a11ymtl@gmail.com">Contact us about the conference</a>
+  </aside>
+</section>
+
+<section class="section" aria-labelledby="upcoming-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Calendar</p>
+      <h2 id="upcoming-heading">Upcoming events</h2>
+    </div>
+    <a class="text-link" href="{{ '/en/events/' | url }}">All events</a>
+  </div>
+  {% if collections.upcomingEvents.length %}
+    {% set events = collections.upcomingEvents %}{% set locale = "en" %}
+    {% include "partials/event-list.njk" %}
+  {% else %}
+    <div class="empty-state">
+      <h3>The 2027 programme is coming soon</h3>
+      <p>Follow us on social media so you do not miss the conference announcement.</p>
+    </div>
+  {% endif %}
+</section>
+
+<section class="section section-muted" aria-labelledby="community-heading">
+  <p class="eyebrow">Why a11yMTL?</p>
+  <h2 id="community-heading">Learn together. Build a more inclusive digital world.</h2>
+  <p>Since 2010, a11yMTL has brought together people who design, build, test, and use accessible digital services.</p>
+</section>

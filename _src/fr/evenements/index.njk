@@ -1,0 +1,26 @@
+---
+layout: layouts/site.njk
+locale: fr
+alternateUrl: /en/events/
+title: Événements
+description: Découvrez les rencontres et conférences organisées par a11yMTL.
+permalink: /fr/evenements/
+---
+<section class="section section-first" aria-labelledby="events-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Calendrier</p>
+      <h1 id="events-heading">Événements a11yMTL</h1>
+    </div>
+  </div>
+  {% if collections.upcomingEvents.length %}
+    <h2>À venir</h2>
+    {% set events = collections.upcomingEvents %}{% set locale = "fr" %}
+    {% include "partials/event-list.njk" %}
+  {% else %}
+    <div class="empty-state"><h2>La prochaine conférence sera annoncée bientôt.</h2><p>Revenez consulter cette page pour les détails.</p></div>
+  {% endif %}
+  <h2 class="archive-heading">Événements passés</h2>
+  {% set events = collections.pastEvents %}{% set locale = "fr" %}
+  {% include "partials/event-list.njk" %}
+</section>

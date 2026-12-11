@@ -48,6 +48,25 @@ DEBUG=* npx eleventy
 
 Based on the [11ty / eleventy-base-blog](https://github.com/11ty/eleventy-base-blog) template.
 
+## Bilingual site
+
+The public site is available in French and English:
+
+- `/fr/` — French homepage
+- `/en/` — English homepage
+- `/fr/evenements/` and `/en/events/` — localized event indexes
+- `/admin/` — Decap CMS editor
+
+Events use one source file with French and English fields. New conference content should be entered in both languages, with a date, status, location, registration URL, and accessible venue details.
+
+## Decap CMS authentication
+
+The Decap editor is included in the build and its content model is in `_src/admin/config.yml`. The GitHub backend requires an authentication service before editors can sign in. Use Netlify authentication, Decap Turbo, or a separately hosted GitHub OAuth service; do not put a client secret in this repository. The admin page is intentionally public to load the editor shell, but content access remains unavailable until that provider is configured.
+
+## Plansmash deployment
+
+The site is served by the `a11ymtl` Nginx container from the generated `_site` directory and is routed at `https://a11ymtl.plansmash.com`. Build locally with `npm run build`; the bind-mounted output is then served by the existing container.
+
 Please see our [DEVELOPMENT.md](.github/DEVELOPMENT.md) page for more detailed instructions.
 
 ### Implementation Notes
