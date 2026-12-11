@@ -3,11 +3,14 @@
     <a class="brand" href="{{ ('/en/' if locale == 'en' else '/fr/') | url }}" aria-label="a11yMTL {{ 'home' if locale == 'en' else 'accueil' }}">
       <img src="{{ '/img/a11yMTL-inverted.png' | url }}" alt="a11yMTL">
     </a>
+    {% set homeUrl = ('/en/' if locale == 'en' else '/fr/') %}
+    {% set eventsUrl = ('/en/events/' if locale == 'en' else '/fr/evenements/') %}
+    {% set aboutUrl = ('/en/about/' if locale == 'en' else '/fr/a-propos/') %}
     <nav aria-label="{{ 'Main navigation' if locale == 'en' else 'Navigation principale' }}">
       <ul class="main-nav">
-        <li><a href="{{ ('/en/' if locale == 'en' else '/fr/') | url }}">{{ 'Home' if locale == 'en' else 'Accueil' }}</a></li>
-        <li><a href="{{ ('/en/events/' if locale == 'en' else '/fr/evenements/') | url }}">{{ 'Events' if locale == 'en' else 'Événements' }}</a></li>
-        <li><a href="{{ ('/en/about/' if locale == 'en' else '/fr/a-propos/') | url }}">{{ 'About' if locale == 'en' else 'À propos' }}</a></li>
+        <li><a href="{{ homeUrl | url }}"{% if page.url == homeUrl %} aria-current="page"{% endif %}>{{ 'Home' if locale == 'en' else 'Accueil' }}</a></li>
+        <li><a href="{{ eventsUrl | url }}"{% if page.url == eventsUrl or event %} aria-current="page"{% endif %}>{{ 'Events' if locale == 'en' else 'Événements' }}</a></li>
+        <li><a href="{{ aboutUrl | url }}"{% if page.url == aboutUrl %} aria-current="page"{% endif %}>{{ 'About' if locale == 'en' else 'À propos' }}</a></li>
       </ul>
     </nav>
     <div class="language-switcher" role="group" aria-label="{{ 'Language' if locale == 'en' else 'Langue' }}">
