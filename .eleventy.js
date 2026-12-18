@@ -8,6 +8,7 @@ const markdownIt = require("markdown-it");
 module.exports = function(eleventyConfig) {
   // Copy the `img` and `css` folders to the output
   eleventyConfig.addPassthroughCopy({ "./_src/_img" : "img" });///
+  eleventyConfig.addPassthroughCopy({ "./_src/_fonts" : "fonts" });
   eleventyConfig.addPassthroughCopy({ "./_src/CNAME" : "CNAME" });
   eleventyConfig.addPassthroughCopy({ "./_src/admin/config.yml" : "admin/config.yml" });
 
